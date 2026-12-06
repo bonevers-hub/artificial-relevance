@@ -1,18 +1,65 @@
-# ARTIFICIAL RELEVANCE — v0.2
+# ARTIFICIAL RELEVANCE
+
+Art is subjective. The art world isn't.
+
+An independent contemporary art studio for research, concept development and physical production. The foundation release includes an Art Radar demonstration, a six-block Concept Engine and a Dossier with a working brief and draft artist statement.
 
 ## Run / Запуск
-Open `index.html` in a browser. The complete application is embedded in that file; no installation, API key, account or network is required for the core features. External source links need internet. For GitHub upload the files to the repository root, replacing the previous index and README.
 
-Відкрийте `index.html` у браузері. Для локального конструктора не потрібні інтернет, ключі API чи встановлення програм. Для GitHub завантажте файли в корінь репозиторію, замінивши попередні версії.
+Open `index.html` directly for an offline session. Serve the repository over HTTP for reliable preference persistence and browser testing.
 
-## Features
-- English and Ukrainian complete prototype localization; nine additional locale IDs registered but inactive (de, fr, it, es, ja, zh-Hans, ko, pl, pt). No Russian locale.
-- Separate interface language, brief/statement language, and research region. Default interface follows Ukrainian browser preference, otherwise English. Explicit output language does not change with interface language.
-- Stable canonical IDs for concept choices, budgets and regions; translations do not alter them. Locking and recombination, local preference persistence where browser storage permits it, UTF-8 text export, browser print/PDF.
-- Editorial seed directory, six-block concept engine, rule-based brief and draft statement. No live trend data, AI, regional research, 3D, subscriptions or payments.
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
+```
 
-## Localization architecture
-The single-file build deliberately embeds `LOCALES`, `LANGUAGES`, `GROUPS` and UI logic so opening the HTML directly needs no fetch or build process. `data-t` keys bind static interface text; group options use canonical IDs with translated display labels. To add a language, provide a complete dictionary with the same keys and array lengths/order as English, then set its registry entry `active:true`. Validate all copy, script rendering, print and layout before activation. Future refactor may extract dictionaries into separate modules with a bundled standalone output. Keep regional research IDs independent of locales and retain original source language and citations when a research backend is implemented.
+Open `http://127.0.0.1:3000/index.html`. Run the command from the repository root.
 
-## Verification
-Chromium rendered the actual HTML using Playwright's set_content method: tested both active locales, registry, independent region/output, lock/shuffle, dirty export guard, UTF-8 download, print action/styles and no horizontal overflow at widths 320–1440px. No JavaScript errors observed. Direct file and localhost navigation were blocked by the test environment, so reload persistence and real hosted deployment were not verified. Browser storage is guarded against failure. Other browsers are not yet tested.
+Для офлайн-роботи відкрийте `index.html` у браузері. Для перевірки збереження налаштувань запустіть команду з кореня репозиторію й відкрийте `http://127.0.0.1:3000/index.html`.
+
+English and Ukrainian are fully available. Interface language, research region and brief language are independent. The project saves choices, locks and brief settings in local browser storage. Export the current brief as UTF-8 text or use **Print / PDF** and the browser’s PDF destination.
+
+The Art Radar directory is demonstration content. Research dimensions and five future modules describe planned capabilities. The membership comparison displays proposed plans. The current studio runs entirely in the browser. The illustration is a generated installation study.
+
+## Tests
+
+Run the browser suite with Python Playwright and Chromium. The suite creates a temporary loopback HTTP server. It uses the system `chromium` when available. Set `CHROMIUM_PATH` for another compatible executable. If managed browser policy blocks `file://`, the direct-file check is skipped and the HTTP tests continue.
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+For a machine without Playwright or Chromium, install the test-only tools in a virtual environment.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install playwright
+python -m playwright install chromium
+python -m unittest discover -s tests -v
+```
+
+## Static hosting on Cloudflare Pages
+
+For a future deployment, choose a **Pages** project with Git integration and set the following values. Use `main` after merging the foundation pull request.
+
+| Setting | Value |
+| --- | --- |
+| Repository | `bonevers-hub/artificial-relevance` |
+| Production branch | `main` |
+| Framework preset | **None** |
+| Root directory | Leave blank to use the repository root |
+| Build command | `mkdir -p dist && cp index.html dist/ && cp -R assets src dist/` |
+| Build output directory | `dist` |
+| Environment variables and bindings | None required |
+
+The build command assembles `dist/` from the public HTML, CSS, image and JavaScript files. To prepare an upload locally, run the same command from a fresh checkout and select the resulting `dist/` folder. The homepage is available at `/` and `/index.html`. The archived v0.2 snapshot is available in `artificial-relevance-v0.2.zip` in the repository.
+
+## Documentation
+
+- [Roadmap](ROADMAP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Design system](docs/DESIGN_SYSTEM.md)
+- [Internationalization](docs/I18N.md)
+- [Data sources](docs/DATA_SOURCES.md)
+- [Product specification](docs/PRODUCT_SPEC.md)
+- [Development rules](AGENTS.md)
