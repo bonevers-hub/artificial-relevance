@@ -1,323 +1,182 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Artificial Relevance — independent contemporary art intelligence studio."><title>Artificial Relevance</title><style>
-:root{--paper:#efeee8;--ink:#171713;--muted:#68675e;--line:#b9b8af;--red:#ed492f}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}.wrap{max-width:1320px;margin:auto;padding:24px 5vw}header{border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;gap:12px}.mono,.kicker,label,.small{font:11px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.brand{font-size:24px;font-weight:900;letter-spacing:-.09em}.nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;font-size:12px}.pill{border:1px solid var(--ink);padding:5px 8px;font-size:10px}.hero{padding:48px 0 35px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:end}h1{font-size:clamp(49px,9vw,128px);line-height:.82;letter-spacing:-.095em;margin:16px 0 22px;font-weight:900}h1 span{display:block}.hero p{max-width:450px;font-size:19px;line-height:1.3;margin:0}.hero .mark{font:160px/.8 Georgia,serif;color:var(--red);text-align:right}.kicker{color:var(--muted)}.section{padding:27px 0;border-bottom:1px solid var(--ink)}.sectionhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:20px}h2{font-size:30px;letter-spacing:-.06em;line-height:1;margin:0}h3{margin:0;font-size:19px;letter-spacing:-.03em}.grid{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}.tile{padding:16px;min-height:150px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}.tile .top{display:flex;justify-content:space-between;align-items:center}.tile select{background:transparent;border:0;border-bottom:1px solid var(--line);width:100%;padding:6px 0;font-size:19px;font-weight:600;white-space:normal}.tile button,.outline{border:1px solid var(--ink);background:transparent;padding:6px 10px}.tile button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}.controls select{background:transparent;border:1px solid var(--ink);padding:10px}.primary{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:12px 18px;font-weight:700}.primary:hover{background:var(--red);border-color:var(--red)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:26px}.result{background:#fffef8;padding:22px;border:1px solid var(--line)}.result p{margin:8px 0 18px}.result h3{font-size:30px;line-height:1.05}.result h4{margin:16px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.radar{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.source{border-top:1px solid var(--line);padding-top:10px}.source a{color:inherit;text-decoration:none;font-weight:bold}.source a:hover{text-decoration:underline}.small{color:var(--muted);letter-spacing:0}.note{background:#e6e4db;padding:12px;font-size:13px}.red{color:var(--red)}footer{padding:24px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap} @media(max-width:700px){.wrap{padding:16px}.hero{grid-template-columns:1fr;padding:36px 0}.hero .mark{display:none}.grid{grid-template-columns:repeat(2,1fr)}.tile{padding:12px;min-height:125px}.tile select{font-size:15px}.layout{grid-template-columns:1fr}.nav{gap:9px}.nav a{font-size:11px}.sectionhead{align-items:flex-start;flex-direction:column}h1{font-size:clamp(46px,12vw,84px)}} @media print{header,.hero,#engine,#radar,footer,.controls{display:none}.wrap{padding:0}.layout{display:block}.result{border:0}.result+div{display:none}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent contemporary art research and production studio. Develop an artwork concept and export a working project brief.">
+  <title>Artificial Relevance — Contemporary Art Studio</title>
+  <link rel="stylesheet" href="assets/studio.css">
+  <script defer src="src/locales.js"></script>
+  <script defer src="src/research.js"></script>
+  <script defer src="src/plans.js"></script>
+  <script defer src="src/concept.js"></script>
+  <script defer src="src/studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="shell">
+      <div class="masthead">
+        <a class="wordmark" href="#top" aria-label="Artificial Relevance">
+          A<span>/</span>R<span>.</span>
+        </a>
+        <span class="masthead-line" data-t="masthead">Independent contemporary art studio</span>
+        <div class="interface-select">
+          <label for="ui-language" data-t="uiLanguage">Interface language</label>
+          <select id="ui-language"></select>
+        </div>
+      </div>
+      <nav class="module-nav" data-label="moduleNavigation" aria-label="Product modules">
+        <a href="#radar" data-t="radarTitle">Art Radar</a>
+        <a href="#engine" data-t="engineTitle">Concept Engine</a>
+        <a href="#theory" data-t="theoryTitle">Theory Machine</a>
+        <a href="#lab" data-t="labTitle">Artwork Lab</a>
+        <a href="#white-cube" data-t="cubeTitle">White Cube</a>
+        <a href="#critic" data-t="criticTitle">The Critic</a>
+        <a href="#gallery" data-t="galleryTitle">Gallery Match</a>
+        <a href="#dossier" data-t="dossierTitle">The Dossier</a>
+      </nav>
+    </div>
+  </header>
 
-header{flex-wrap:wrap}.nav{justify-content:flex-end}.nav select,.language select{background:transparent;border:1px solid var(--line);padding:7px;max-width:100%;font-size:13px}.hero{grid-template-columns:minmax(0,1fr) auto}h1{font-size:clamp(44px,9vw,120px)}.hero .mark{font-size:clamp(70px,12vw,160px)}.tile{min-width:0}.tile .top{gap:8px;flex-wrap:wrap}.tile select{min-width:0;text-overflow:ellipsis}.controls label{display:block}.field{display:grid;gap:5px;min-width:0}.field select{max-width:100%}.controls .field{flex:1 1 185px}.controls.actions{align-items:stretch}.result{min-width:0;overflow-wrap:anywhere}.result p{white-space:pre-line}.language-note{font-size:12px;color:var(--muted);margin:8px 0}.pill{white-space:nowrap}.dirty{color:#a12e1b}.sectionhead .kicker{text-align:right}button:disabled{cursor:not-allowed;opacity:.5}.pref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.pref-grid select{width:100%;background:transparent;border:1px solid var(--ink);padding:10px}.tile:last-child{background:#e8e6dd}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0} @media(max-width:700px){.hero{grid-template-columns:1fr}.hero .mark{display:none}h1{font-size:clamp(42px,11.3vw,84px)}.nav{justify-content:flex-start}.sectionhead .kicker{text-align:left}.pref-grid{grid-template-columns:1fr}.controls.actions button{flex:1}.tile .top label{font-size:10px}.tile button{font-size:12px}.radar{gap:12px}} @media(max-width:370px){.grid{grid-template-columns:1fr}h1{font-size:11.5vw}} @media print{#language-note,.pref-grid{display:none}#dossier .sectionhead .kicker{display:none}.result{background:white}body{background:white}.section{border:0}}</style></head><body><main class="wrap"><header><div class="brand">A/R<span class="red">.</span></div><nav class="nav"><a href="#radar" data-t="navRadar"></a><a href="#engine" data-t="navStudio"></a><a href="#dossier" data-t="navDossier"></a><span class="pill" data-t="prototype"></span><label for="ui-language" class="sr-only" data-t="uiLanguage"></label><select id="ui-language"></select></nav></header><div class="hero"><div><div class="kicker" data-t="heroKicker"></div><h1><span>ARTIFICIAL</span><span>RELEVANCE<span class="red" style="display:inline">.</span></span></h1><p data-t="heroTag"></p><p id="language-note" class="language-note" data-t="languageNote"></p></div><div class="mark" aria-hidden="true">✳</div></div><section class="section" id="radar"><div class="sectionhead"><h2 data-t="radarTitle"></h2><span class="kicker" data-t="radarStatus"></span></div><div class="radar" id="sources"></div><p class="note" data-t="radarNote"></p></section><section class="section" id="engine"><div class="sectionhead"><h2 data-t="engineTitle"></h2><span class="kicker" data-t="engineHint"></span></div><div id="tiles" class="grid"></div><p class="language-note" data-t="regionHint"></p><div class="pref-grid"><div class="field"><label for="budget" data-t="budget"></label><select id="budget"></select></div><div class="field"><label for="output-language" data-t="outputLanguage"></label><select id="output-language"></select></div></div><div class="controls actions"><button class="outline" id="shuffle" data-t="recombine"></button><button class="primary" id="generate" data-t="build"></button></div><p class="small" data-t="engineNote"></p></section><section class="section" id="dossier"><div class="sectionhead"><h2 data-t="dossierTitle"></h2><span class="kicker" id="status" role="status"></span></div><div class="layout"><div class="result" id="output" aria-live="polite"></div><div><h3 data-t="next"></h3><p data-t="nextText"></p><div class="note" data-t="serviceNote"></div><div class="controls"><button class="outline" id="download" data-t="download"></button><button class="outline" id="print" data-t="print"></button></div></div></div></section><footer><span class="mono" data-t="footer"></span><span class="small" data-t="footerNote"></span></footer></main><script>
-'use strict';
-const LOCALES = {
-  "en": {
-    "pageTitle": "Artificial Relevance — Studio Prototype",
-    "navRadar": "Radar",
-    "navStudio": "Studio",
-    "navDossier": "Dossier",
-    "uiLanguage": "Interface language",
-    "prototype": "Prototype 0.2",
-    "heroKicker": "Independent contemporary art intelligence / 002",
-    "heroTag": "Art is subjective. The art world isn’t. Research the discourse. Develop the concept. Build the work.",
-    "radarTitle": "01 / Art Radar",
-    "radarStatus": "Global source directory · live analysis not connected",
-    "radarNote": "Editorial seed directory only. No trend rankings, regional research or market claims are generated in this prototype.",
-    "engineTitle": "02 / Concept Engine",
-    "engineHint": "Select · lock · recombine",
-    "budget": "Production budget (USD)",
-    "unspecified": "Not specified",
-    "outputLanguage": "Brief & statement language",
-    "follow": "Same as interface",
-    "recombine": "↻ Recombine",
-    "build": "Build project brief ↗",
-    "engineNote": "Local rule-based prototype · no AI connection · not a trend-based recommendation. Region is a research preference, not an active search.",
-    "dossierTitle": "03 / Project Dossier",
-    "ready": "Brief composed locally",
-    "dirty": "Inputs changed · rebuild to update brief",
-    "next": "Next steps",
-    "nextText": "Use the brief as a starting point, not a finished artwork. Establish a personal stake, research precedents, verify theoretical references and test the material.",
-    "serviceNote": "Live research, gallery matching, AI-generated statements and image generation require connected services. The draft below is a local template, not an AI result.",
-    "download": "Download brief ↓",
-    "print": "Print / PDF",
-    "footer": "A/R — Not a guarantee of cultural capital.",
-    "footerNote": "Local prototype · No tracking · No subscriptions",
-    "lock": "Lock",
-    "locked": "Locked",
-    "regionHint": "Research region is independent of language.",
-    "languageNote": "English and Ukrainian are active. Other languages are planned.",
-    "planned": "Planned",
-    "sourceTypes": [
-      "Criticism & discourse",
-      "Exhibitions & criticism",
-      "Art & politics",
-      "Institutions & theory",
-      "Exhibition documentation",
-      "Commercial gallery programme"
-    ],
-    "groups": [
-      "Theme",
-      "Medium",
-      "Material",
-      "Theoretical lens",
-      "Method",
-      "Research region"
-    ],
-    "values": [
-      [
-        "Institutional legitimacy",
-        "Collective memory",
-        "Ecological grief",
-        "Digital labour",
-        "Consumer culture",
-        "Domestic power"
-      ],
-      [
-        "Installation",
-        "Sculpture",
-        "Painting",
-        "Video",
-        "Textile",
-        "Performance"
-      ],
-      [
-        "Found objects",
-        "Latex",
-        "Archival photographs",
-        "Concrete",
-        "Fabric",
-        "Reclaimed electronics"
-      ],
-      [
-        "Pierre Bourdieu",
-        "Rosalind Krauss",
-        "Donna Haraway",
-        "Mark Fisher",
-        "Jacques Rancière",
-        "Jean Baudrillard"
-      ],
-      [
-        "Grotesque",
-        "Repetition",
-        "Archiving",
-        "Recontextualisation",
-        "Absurdity",
-        "Erasure"
-      ],
-      [
-        "Global",
-        "Ukraine",
-        "Germany",
-        "United Kingdom",
-        "United States",
-        "Poland",
-        "France",
-        "Italy",
-        "Spain",
-        "Japan",
-        "China",
-        "South Korea",
-        "Portugal",
-        "Brazil"
-      ]
-    ],
-    "headings": [
-      "Working premise",
-      "Draft artist statement (template)",
-      "Theory & research",
-      "Critical questions",
-      "Production"
-    ],
-    "briefHeader": "ARTIFICIAL RELEVANCE — RULE-BASED PROJECT BRIEF",
-    "fields": [
-      "Theme",
-      "Medium",
-      "Material",
-      "Theoretical lens",
-      "Method",
-      "Research region",
-      "Production budget (USD)"
-    ],
-    "premise": "Develop an artwork with the following parameters. Investigate the relationship between the material, method and theme. Research precedents in the selected region before settling on the form.",
-    "statement": "My proposed work examines “{theme}” through the medium of {medium} and the method of {method}. Its material starting point is {material}. I intend to investigate how these choices shape the viewer’s encounter with the work. The specific artistic gesture and personal motivation remain to be developed.",
-    "research": "Investigate published work by {theory} and identify a specific relevant text. Explain the connection rather than treating a theorist’s name as validation. No citations have been verified.",
-    "critique": "What personal or situated experience makes this project necessary? Could the material be replaced without changing the meaning? If so, reconsider its role. Identify at least three artistic precedents.",
-    "production": "Target budget: {budget}. Obtain local material prices, determine dimensions and installation requirements, and check safety before fabrication. No estimated costs have been verified."
-  },
-  "uk": {
-    "pageTitle": "Artificial Relevance — прототип студії",
-    "navRadar": "Артрозвідка",
-    "navStudio": "Студія",
-    "navDossier": "Досьє",
-    "uiLanguage": "Мова інтерфейсу",
-    "prototype": "Прототип 0.2",
-    "heroKicker": "Незалежна аналітика сучасного мистецтва / 002",
-    "heroTag": "Мистецтво суб’єктивне. Артсвіт — ні. Досліджуй дискурс. Розробляй концепцію. Створюй твір.",
-    "radarTitle": "01 / Артрозвідка",
-    "radarStatus": "Глобальний каталог джерел · живий аналіз не підключено",
-    "radarNote": "Початковий редакційний каталог. Прототип не генерує рейтинги тенденцій, регіональні дослідження чи висновки про ринок.",
-    "engineTitle": "02 / Конструктор концепцій",
-    "engineHint": "Обирай · фіксуй · комбінуй",
-    "budget": "Бюджет виготовлення (USD)",
-    "unspecified": "Не визначено",
-    "outputLanguage": "Мова брифу та стейтмента",
-    "follow": "Як в інтерфейсі",
-    "recombine": "↻ Перекомбінувати",
-    "build": "Створити бриф ↗",
-    "engineNote": "Локальний шаблонний прототип · без AI · не рекомендація на основі трендів. Регіон — параметр майбутнього дослідження, а не активний пошук.",
-    "dossierTitle": "03 / Досьє проєкту",
-    "ready": "Бриф сформовано локально",
-    "dirty": "Параметри змінено · онови бриф",
-    "next": "Наступні кроки",
-    "nextText": "Використовуй бриф як відправну точку, а не готовий твір. Визнач особисту мотивацію, досліди художні прецеденти, перевір теоретичні джерела й протестуй матеріал.",
-    "serviceNote": "Актуальні дослідження, підбір галерей, AI-стейтменти та генерація зображень потребують підключених сервісів. Чернетка — локальний шаблон, а не результат AI.",
-    "download": "Зберегти бриф ↓",
-    "print": "Друк / PDF",
-    "footer": "A/R — Не гарантує культурного капіталу.",
-    "footerNote": "Локальний прототип · Без стеження · Без підписок",
-    "lock": "Фіксувати",
-    "locked": "Зафіксовано",
-    "regionHint": "Регіон дослідження не залежить від мови.",
-    "languageNote": "Англійська й українська доступні. Інші мови заплановані.",
-    "planned": "Заплановано",
-    "sourceTypes": [
-      "Критика й дискурс",
-      "Виставки й критика",
-      "Мистецтво й політика",
-      "Інституції й теорія",
-      "Документація виставок",
-      "Програма комерційної галереї"
-    ],
-    "groups": [
-      "Тема",
-      "Медіум",
-      "Матеріал",
-      "Теоретична оптика",
-      "Метод",
-      "Регіон дослідження"
-    ],
-    "values": [
-      [
-        "Інституційна легітимація",
-        "Колективна пам’ять",
-        "Екологічна скорбота",
-        "Цифрова праця",
-        "Культура споживання",
-        "Влада в побуті"
-      ],
-      [
-        "Інсталяція",
-        "Скульптура",
-        "Живопис",
-        "Відео",
-        "Текстиль",
-        "Перформанс"
-      ],
-      [
-        "Знайдені об’єкти",
-        "Латекс",
-        "Архівні фотографії",
-        "Бетон",
-        "Тканина",
-        "Вживана електроніка"
-      ],
-      [
-        "П’єр Бурдьє",
-        "Розалінд Краус",
-        "Донна Гаравей",
-        "Марк Фішер",
-        "Жак Рансьєр",
-        "Жан Бодріяр"
-      ],
-      [
-        "Гротеск",
-        "Повторення",
-        "Архівування",
-        "Реконтекстуалізація",
-        "Абсурд",
-        "Стирання"
-      ],
-      [
-        "Глобальний",
-        "Україна",
-        "Німеччина",
-        "Велика Британія",
-        "США",
-        "Польща",
-        "Франція",
-        "Італія",
-        "Іспанія",
-        "Японія",
-        "Китай",
-        "Південна Корея",
-        "Португалія",
-        "Бразилія"
-      ]
-    ],
-    "headings": [
-      "Робоча концепція",
-      "Чернетка artist statement (шаблон)",
-      "Теорія та дослідження",
-      "Критичні запитання",
-      "Виробництво"
-    ],
-    "briefHeader": "ARTIFICIAL RELEVANCE — ШАБЛОННИЙ БРИФ ПРОЄКТУ",
-    "fields": [
-      "Тема",
-      "Медіум",
-      "Матеріал",
-      "Теоретична оптика",
-      "Метод",
-      "Регіон дослідження",
-      "Бюджет виготовлення (USD)"
-    ],
-    "premise": "Розроби твір із наведеними параметрами. Досліди зв’язок між матеріалом, методом і темою. Перш ніж визначити форму, вивчи художні прецеденти в обраному регіоні.",
-    "statement": "Мій задуманий твір досліджує тему «{theme}». Медіум — {medium}; художній метод — {method}; вихідний матеріал — {material}. Я хочу дослідити, як ці рішення визначають зустріч глядача з твором. Конкретний художній жест та особисту мотивацію ще належить розробити.",
-    "research": "Досліди публікації обраного теоретика ({theory}) та визнач конкретний релевантний текст. Поясни зв’язок із твором, а не використовуй прізвище як засіб легітимації. Джерела ще не перевірено.",
-    "critique": "Який особистий досвід робить цей проєкт необхідним? Чи можна замінити матеріал без зміни сенсу? Якщо так, переглянь його роль. Знайди щонайменше три художні прецеденти.",
-    "production": "Цільовий бюджет: {budget}. Перевір місцеві ціни матеріалів, визнач розміри та умови монтажу, перевір безпеку перед виготовленням. Вартість ще не підтверджено."
-  }
-};
+  <main class="shell" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker" data-t="heroKicker">Contemporary art studio prototype</p>
+        <h1 id="hero-title"><span>ARTIFICIAL</span><span>RELEVANCE<span class="red">.</span></span></h1>
+        <p class="hero-tag" data-t="heroTag">Art is subjective.<br>The art world isn’t.</p>
+        <p class="hero-intro" data-t="heroIntro">Research the discourse, develop an artwork concept, and turn it into a working production brief.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#engine" data-arrow="↗"><span data-t="heroAction">Start a concept</span></a>
+          <a class="button secondary" href="#radar" data-arrow="↓"><span data-t="heroRadar">Explore Art Radar</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/red-fold.webp" width="1120" height="840"
+             data-alt="heroAlt" alt="Red folded steel sculpture in a concrete gallery">
+        <figcaption><span data-t="heroCaption">Red Fold</span><span data-t="heroCredit">Generated installation study</span></figcaption>
+      </figure>
+    </section>
 
-// IDs never depend on translated text. Registry is the single source of truth for active/planned locales.
-const LANGUAGES = [
- {id:'en',name:'English',active:true},{id:'uk',name:'Українська',active:true},
- {id:'de',name:'Deutsch'},{id:'fr',name:'Français'},{id:'it',name:'Italiano'},
- {id:'es',name:'Español'},{id:'ja',name:'日本語'},{id:'zh-Hans',name:'简体中文'},
- {id:'ko',name:'한국어'},{id:'pl',name:'Polski'},{id:'pt',name:'Português'}
-];
-const GROUPS = [
- {id:'theme',ids:['institutional-legitimacy','collective-memory','ecological-grief','digital-labour','consumer-culture','domestic-power']},
- {id:'medium',ids:['installation','sculpture','painting','video','textile','performance']},
- {id:'material',ids:['found-objects','latex','archival-photos','concrete','fabric','reclaimed-electronics']},
- {id:'theory',ids:['bourdieu','krauss','haraway','fisher','ranciere','baudrillard']},
- {id:'method',ids:['grotesque','repetition','archiving','recontextualisation','absurdity','erasure']},
- {id:'region',ids:['global','UA','DE','GB','US','PL','FR','IT','ES','JP','CN','KR','PT','BR']}
-];
-const SOURCES=[['Artforum','https://www.artforum.com/'],['Frieze','https://www.frieze.com/'],['Hyperallergic','https://hyperallergic.com/'],['e-flux','https://www.e-flux.com/'],['Contemporary Art Daily','https://www.contemporaryartdaily.com/'],['Gagosian','https://gagosian.com/']];
-const BUDGETS=['100','500','2000','none'];
-const $=id=>document.getElementById(id);
-const active=id=>LANGUAGES.some(l=>l.id===id&&l.active&&LOCALES[id]);
-function load(){try{return JSON.parse(localStorage.getItem('ar.preferences.v2')||'{}')||{}}catch{return {}}}
-const saved=load();
-const initial=active(saved.ui)?saved.ui:(navigator.language.toLowerCase().startsWith('uk')?'uk':'en');
-const state={ui:initial,output:active(saved.output)?saved.output:'auto',budget:BUDGETS.includes(saved.budget)?saved.budget:'500',choices:GROUPS.map((g,i)=>g.ids.includes(saved.choices?.[i])?saved.choices[i]:g.ids[0]),locked:GROUPS.map((_,i)=>saved.locked?.[i]===true)};
-function persist(){try{localStorage.setItem('ar.preferences.v2',JSON.stringify(state))}catch{/* file/private mode may disable storage */}}
-function tr(key,locale=state.ui){return LOCALES[locale]?.[key]??LOCALES.en[key]??key}
-function option(value,label,disabled=false){const o=new Option(label,value);o.disabled=disabled;return o}
-function languageOptions(el,follow=false){el.replaceChildren();if(follow)el.add(option('auto',tr('follow')));for(const l of LANGUAGES){el.add(option(l.id,l.name+(l.active?'':' — '+tr('planned')),!l.active))}el.value=follow?state.output:state.ui}
-function budgetLabel(b,locale){return b==='none'?tr('unspecified',locale):new Intl.NumberFormat(locale,{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Number(b))}
-function format(text,vars){return text.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??'')}
-function valuesOf(s,locale){return GROUPS.map((g,i)=>tr('values',locale)[i][g.ids.indexOf(s.choices[i])])}
-function create(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
-let snapshot=null,brief='';
-function signature(){return JSON.stringify([state.choices,state.budget,state.output==='auto'?state.ui:state.output])}
-function dirty(){return snapshot&&snapshot.signature!==signature()}
-function updateStatus(){const d=dirty();$('status').textContent=tr(d?'dirty':'ready');$('status').classList.toggle('dirty',!!d);$('download').disabled=!!d;$('print').disabled=!!d}
-function renderTiles(){const root=$('tiles');root.replaceChildren();GROUPS.forEach((g,i)=>{const tile=create('div',undefined,'tile');const top=create('div',undefined,'top');const label=create('label',String(i+1).padStart(2,'0')+' / '+tr('groups')[i]);label.htmlFor='g-'+g.id;const b=create('button',tr(state.locked[i]?'locked':'lock'));b.type='button';b.setAttribute('aria-label',tr(state.locked[i]?'locked':'lock')+' / '+tr('groups')[i]);b.setAttribute('aria-pressed',String(state.locked[i]));const s=create('select');s.id=label.htmlFor;g.ids.forEach((id,j)=>s.add(option(id,tr('values')[i][j])));s.value=state.choices[i];s.disabled=state.locked[i];b.onclick=()=>{state.locked[i]=!state.locked[i];b.textContent=tr(state.locked[i]?'locked':'lock');b.setAttribute('aria-pressed',String(state.locked[i]));b.setAttribute('aria-label',tr(state.locked[i]?'locked':'lock')+' / '+tr('groups')[i]);s.disabled=state.locked[i];persist()};s.onchange=()=>{state.choices[i]=s.value;persist();updateStatus()};top.append(label,b);tile.append(top,s);root.append(tile)})}
-function renderSources(){const root=$('sources');root.replaceChildren();SOURCES.forEach(([name,url],i)=>{const d=create('div',undefined,'source');const a=create('a',name+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';d.append(a,create('div',tr('sourceTypes')[i],'small'));root.append(d)})}
-function renderUI(){document.documentElement.lang=state.ui;document.title=tr('pageTitle');document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));languageOptions($('ui-language'));languageOptions($('output-language'),true);$('budget').replaceChildren(...BUDGETS.map(b=>option(b,budgetLabel(b,state.ui))));$('budget').value=state.budget;renderTiles();renderSources();updateStatus()}
-function generate(){const locale=state.output==='auto'?state.ui:state.output;const v=valuesOf(state,locale);const budget=budgetLabel(state.budget,locale);const vars={theme:v[0],medium:v[1],material:v[2],theory:v[3],method:v[4],region:v[5],budget};const title=v[0]+' / '+v[4];const fields=tr('fields',locale).map((k,i)=>k+': '+[...v,budget][i]).join('\n');const paragraphs=[tr('premise',locale)+'\n\n'+fields,format(tr('statement',locale),vars),format(tr('research',locale),vars),tr('critique',locale),format(tr('production',locale),vars)];const data=tr('headings',locale).map((h,i)=>[h,paragraphs[i]]);const o=$('output');o.lang=locale;o.replaceChildren(create('h3',title));for(const [k,val] of data)o.append(create('h4',k),create('p',val));brief=tr('briefHeader',locale)+'\n\n'+title+'\n\n'+data.map(([k,val])=>k+'\n'+val).join('\n\n');snapshot={signature:signature(),locale};updateStatus()}
-$('ui-language').onchange=()=>{if(!active($('ui-language').value))return;const wasDirty=dirty();state.ui=$('ui-language').value;persist();renderUI();if(state.output==='auto'&&!wasDirty)generate();else updateStatus()};
-$('output-language').onchange=()=>{const l=$('output-language').value;if(l!=='auto'&&!active(l))return;state.output=l;persist();generate()};
-$('budget').onchange=()=>{state.budget=$('budget').value;persist();updateStatus()};
-$('shuffle').onclick=()=>{GROUPS.forEach((g,i)=>{if(!state.locked[i]){const n=g.ids.length;state.choices[i]=g.ids[(g.ids.indexOf(state.choices[i])+1+Math.floor(Math.random()*(n-1)))%n]}});persist();renderTiles();updateStatus()};
-$('generate').onclick=()=>{generate();$('dossier').scrollIntoView({behavior:'smooth'})};
-$('download').onclick=()=>{if(dirty())return;const u=URL.createObjectURL(new Blob(['\ufeff',brief],{type:'text/plain;charset=utf-8'}));const a=create('a');a.href=u;a.download='AR-project-brief-'+snapshot.locale+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-$('print').onclick=()=>{if(!dirty())window.print()};
-renderUI();generate();
+    <section class="section" id="radar" aria-labelledby="radar-title">
+      <header class="section-head">
+        <div class="section-title"><span class="section-index" aria-hidden="true">01</span><h2 id="radar-title" data-t="radarTitle">Art Radar</h2></div>
+        <p class="demo-marker" data-t="radarStatus"></p>
+      </header>
+      <p class="section-lede" data-t="radarNote"></p>
+      <div class="radar-layout">
+        <div class="radar-dimensions">
+          <h3 data-t="dimensionsTitle"></h3>
+          <ul id="dimensions" class="dimension-list"></ul>
+          <p class="support" data-t="dimensionsNote"></p>
+        </div>
+        <div class="radar-directory">
+          <h3 data-t="directoryTitle"></h3>
+          <div class="field directory-field">
+            <label for="source-region" data-t="directoryRegion"></label>
+            <select id="source-region"></select>
+          </div>
+          <ul class="source-list" id="sources"></ul>
+          <p class="support" id="source-status" role="status"></p>
+          <details class="source-more" id="source-more">
+            <summary data-t="moreSources"></summary>
+            <ul class="source-list" id="additional-sources"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
 
-</script></body></html>
+    <section class="section" id="engine" aria-labelledby="engine-title">
+      <header class="section-head">
+        <div class="section-title"><span class="section-index" aria-hidden="true">02</span><h2 id="engine-title" data-t="engineTitle">Concept Engine</h2></div>
+      </header>
+      <p class="section-lede" data-t="engineHint"></p>
+      <div class="concept-grid" id="tiles"></div>
+      <p class="support" id="region-hint" data-t="regionHint"></p>
+      <div class="preference-grid">
+        <div class="field"><label for="budget" data-t="budget"></label><select id="budget"></select></div>
+        <div class="field"><label for="objective" data-t="objective"></label><select id="objective"></select></div>
+        <div class="field"><label for="experimentation" data-t="experimentation"></label><select id="experimentation"></select></div>
+        <div class="field"><label for="output-language" data-t="outputLanguage"></label><select id="output-language"></select></div>
+      </div>
+      <div class="engine-actions">
+        <p class="support" data-t="engineNote"></p>
+        <div class="button-group">
+          <button class="button secondary" id="shuffle" type="button" data-t="recombine"></button>
+          <button class="button primary" id="generate" type="button" data-arrow="↗"><span data-t="build"></span></button>
+        </div>
+      </div>
+      <p class="sr-only" id="shuffle-status" role="status"></p>
+    </section>
+
+    <section class="section" id="dossier" aria-labelledby="dossier-title">
+      <header class="section-head">
+        <div class="section-title"><span class="section-index" aria-hidden="true">08</span><h2 id="dossier-title" data-t="dossierTitle">The Dossier</h2></div>
+        <p class="brief-status" id="status" role="status"></p>
+      </header>
+      <div class="dossier-layout">
+        <article class="result" id="output"></article>
+        <aside class="dossier-aside">
+          <h3 data-t="next"></h3>
+          <p data-t="nextText"></p>
+          <p class="support" data-t="serviceNote"></p>
+          <div class="button-group">
+            <button class="button primary" id="download" type="button" data-t="download"></button>
+            <button class="button secondary" id="print" type="button" data-t="print"></button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section future-section" aria-labelledby="future-title">
+      <header class="section-head"><h2 id="future-title" data-t="futureTitle"></h2></header>
+      <p class="section-lede" data-t="futureIntro"></p>
+      <div class="future-grid">
+        <article class="future-module" id="theory" aria-labelledby="theory-title">
+          <span class="section-index" aria-hidden="true">03</span>
+          <h3 id="theory-title" data-t="theoryTitle"></h3>
+          <p data-t="theoryIntro"></p>
+        </article>
+        <article class="future-module" id="lab" aria-labelledby="lab-title">
+          <span class="section-index" aria-hidden="true">04</span>
+          <h3 id="lab-title" data-t="labTitle"></h3>
+          <p data-t="labIntro"></p>
+        </article>
+        <article class="future-module" id="white-cube" aria-labelledby="cube-title">
+          <span class="section-index" aria-hidden="true">05</span>
+          <h3 id="cube-title" data-t="cubeTitle"></h3>
+          <p data-t="cubeIntro"></p>
+        </article>
+        <article class="future-module" id="critic" aria-labelledby="critic-title">
+          <span class="section-index" aria-hidden="true">06</span>
+          <h3 id="critic-title" data-t="criticTitle"></h3>
+          <p data-t="criticIntro"></p>
+        </article>
+        <article class="future-module" id="gallery" aria-labelledby="gallery-title">
+          <span class="section-index" aria-hidden="true">07</span>
+          <h3 id="gallery-title" data-t="galleryTitle"></h3>
+          <p data-t="galleryIntro"></p>
+          <ul id="venue-types" class="venue-list"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section membership-section" id="membership" aria-labelledby="membership-title">
+      <header class="section-head">
+        <h2 id="membership-title" data-t="plansTitle"></h2>
+        <p class="demo-marker" data-t="plansStatus"></p>
+      </header>
+      <p class="section-lede" data-t="plansIntro"></p>
+      <div class="plan-grid" id="plans"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="wordmark" aria-hidden="true">A<span>/</span>R<span>.</span></span>
+      <p data-t="footer"></p>
+      <a href="#top" data-t="backToTop"></a>
+    </div>
+  </footer>
+</body>
+</html>

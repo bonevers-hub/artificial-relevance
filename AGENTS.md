@@ -1,15 +1,18 @@
 # ARTIFICIAL RELEVANCE — development rules
 
-Build a serious, partially satirical contemporary art intelligence platform for artists. Brand: ARTIFICIAL RELEVANCE. Tagline: Art is subjective. The art world isn't. Visual identity: editorial brutalism, Swiss modernist typography, museum catalogue and financial terminal. Colors: #EFEEE8, #171713, #ED492F, #B9B8AF. Preserve the six-block concept engine and the independent interface language, output language and research region settings.
+Build a serious, partially satirical contemporary art intelligence and production platform for artists. Brand: ARTIFICIAL RELEVANCE. Tagline: Art is subjective. The art world isn't. Use editorial brutalism, Swiss modernist typography, museum catalogue and financial terminal references. Preserve Museum Paper #EFEEE8, Institutional Black #171713, Critical Red #ED492F and Archive Grey #B9B8AF. Prioritize readable typography, semantic HTML, keyboard operation and responsive layouts.
 
-## Localization invariants
-- English and Ukrainian are equal active locales. Planned: German, French, Italian, Spanish, Japanese, Simplified Chinese, Korean, Polish, Portuguese. Do not add Russian. Keep localization available to all users, independent of subscription.
-- Never use translated strings as database keys or domain IDs. Use stable IDs and locale dictionaries. Preserve selections and locks across locale changes.
-- Keep output language independent from UI language and research geography. Future generated output should use the requested locale; retain source provenance and original source language.
-- Add complete locale dictionaries, validate translation coverage and typography, then activate. Do not misrepresent untranslated fallback as complete localization.
+## Product invariants
 
-## Scope and cost
-Current v0.2 is standalone static HTML with no build requirements. No paid services or API keys without explicit user approval. Prioritize free-tier-compatible development. Keep prototype runnable without backend. Future research ingestion must respect source access and licensing, preserve dates and citations, distinguish institutional attention from market evidence, and never fabricate data. Current source directory is not live research. Current output is a rule-based draft, not AI. Never guarantee sales or gallery acceptance.
+- Preserve the six concept blocks, persistent stable choice IDs and locks, independent research region and language settings, and brief text and print exports. Keep the existing browser preferences readable when extending their schema.
+- English and Ukrainian have equal active status. The planned locale registry comprises German, French, Italian, Spanish, Japanese, Simplified Chinese, Korean, Polish and Portuguese. Exclude Russian localization. Keep every active language accessible independently of subscription.
+- Store stable domain IDs. Resolve copy through centralized dictionaries. Require complete translation coverage, typography and interaction checks before activating a language. Retain source-language citations and provenance when translating research.
+- Maintain editorial, institutional and commercial evidence as separate observations. Label demonstration data in both active languages. Verify dates, quotations and citations. Respect copyright, source terms and access controls. Gallery recommendations require transparent evidence and must avoid unsupported probabilities or promises of sales.
+- The current brief is composed from local templates. Document the capabilities that actually run. Label planned tools, provisional pricing and speculative limits clearly.
 
-## Next task
-Audit UI and localization, add reproducible browser tests, then implement a provenance-aware editorial research dataset and source registry. Keep changes reviewable. Do not implement paid API integrations yet.
+## Engineering and cost
+
+- Keep the static studio runnable from `index.html` offline. Use relative assets and scripts. Keep application logic, translation, data and styles separate. Preserve the native keyboard and accessibility semantics and render text as text.
+- Use free-tier-compatible architecture. Paid services, domains, billing and managed AI require explicit approval. Keep database and provider credentials on the server when those services are introduced.
+- Add or update browser regression coverage for changes affecting language, user state, navigation or exports. Verify in a browser and record gaps honestly.
+- Keep the historical ZIP as the v0.2 snapshot. Follow the phased plan in [ROADMAP.md](ROADMAP.md).
