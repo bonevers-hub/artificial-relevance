@@ -1,6 +1,8 @@
 """Browser regression tests for the static studio."""
 
+import json
 import os
+import re
 import shutil
 import threading
 import unittest
@@ -13,6 +15,7 @@ from playwright.sync_api import Error, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFERENCES_KEY = "ar.preferences.v2"
+FIXTURES = json.loads((ROOT / "tests" / "fixtures" / "artworks.json").read_text(encoding="utf-8"))
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -131,7 +134,7 @@ class StudioTests(unittest.TestCase):
         page = self.open_studio()
         selects = page.locator("#tiles select")
         expect(selects).to_have_count(6)
-        locks = page.locator("#tiles button")
+        locks = page.locator("#tiles .lock")
         locks.nth(0).click()
         locks.nth(5).click()
         expect(locks.nth(0)).to_have_attribute("aria-pressed", "true")
@@ -162,7 +165,7 @@ class StudioTests(unittest.TestCase):
         expect(page.locator("#output")).to_be_hidden()
         expect(page.locator("#status")).to_be_visible()
         page.emulate_media(media="screen")
-        page.locator("#generate").click()
+        page.locator("#local-brief").click()
         expect(page.locator("#output h3")).to_be_focused()
         expect(page.locator("#output h4")).to_have_count(5)
         expect(page.locator("#output")).to_contain_text("Регіон дослідження: Канада")
@@ -172,7 +175,7 @@ class StudioTests(unittest.TestCase):
             page.locator("#download").click()
         self.assertEqual(download.value.suggested_filename, "AR-project-brief-uk.txt")
         text = download.value.path().read_text(encoding="utf-8-sig")
-        self.assertIn("ШАБЛОННИЙ БРИФ ПРОЄКТУ", text)
+        self.assertIn("ЛОКАЛЬНИЙ АРКУШ ПЛАНУВАННЯ", text)
         self.assertIn("Регіон дослідження: Канада", text)
         page.evaluate("window.print = () => { document.body.dataset.printed = 'yes'; }")
         page.locator("#print").click()
@@ -218,7 +221,7 @@ class StudioTests(unittest.TestCase):
             fragment = link.get_attribute("href")
             link.focus()
             page.keyboard.press("Enter")
-            self.assertTrue(page.url.endswith(fragment))
+            expect(page).to_have_url(re.compile(re.escape(fragment) + "$"))
             expect(page.locator(fragment).get_by_role("heading").first).to_be_in_viewport()
         for width in (320, 375, 768, 1440):
             page.set_viewport_size({"width": width, "height": 900})
@@ -227,6 +230,102 @@ class StudioTests(unittest.TestCase):
                 with self.subTest(width=width, locale=locale):
                     self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                     self.assertTrue(page.locator(".hero-figure img").evaluate("img => img.complete && img.naturalWidth > 0"))
+
+    def fill_benchmark(self, page, fixture):
+        inputs = fixture["input"]
+        for group, value in inputs["choices"].items():
+            page.select_option(f"#g-{group}", value)
+        for option in ("budget", "objective", "experimentation", "scale"):
+            page.select_option("#" + option, inputs[option])
+        page.locator(f'input[name="approach"][value="{inputs["approach"]}"]').check()
+        page.select_option("#output-language", inputs["locale"])
+        for note in ("motivation", "practice"):
+            page.locator("#" + note).fill(inputs[note])
+
+    def test_ai_dossier_bilingual_contract_and_exports(self):
+        for fixture in FIXTURES.values():
+            page = self.open_studio()
+            self.fill_benchmark(page, fixture)
+            inputs, artwork = fixture["input"], fixture["artwork"]
+            requests = []
+
+            def respond(route):
+                requests.append(route.request.post_data_json)
+                route.fulfill(json={"locale": inputs["locale"], "model": "test-fixture", "artwork": artwork})
+
+            page.route("**/api/concepts", respond)
+            page.locator("#generate").click()
+            expect(page.locator("#output h3")).to_have_text(artwork["title"])
+            expect(page.locator("#output")).to_have_attribute("lang", inputs["locale"])
+            expect(page.locator(".dossier-chapter")).to_have_count(16)
+            expect(page.locator(".dossier-study")).to_be_visible()
+            expect(page.locator(".dossier-budget tbody tr")).to_have_count(len(artwork["materials"]))
+            self.assertEqual(requests, [inputs])
+            with page.expect_download() as prompt:
+                page.locator("#download-prompt").click()
+            self.assertEqual(prompt.value.path().read_text(encoding="utf-8-sig"), artwork["imagePrompt"])
+            with page.expect_download() as dossier:
+                page.locator("#download").click()
+            self.assertIn(artwork["gesture"], dossier.value.path().read_text(encoding="utf-8-sig"))
+            page.select_option("#ui-language", "uk")
+            expect(page.locator("#output h3")).to_have_text(artwork["title"])
+            page.select_option("#output-language", "en" if inputs["locale"] == "uk" else "uk")
+            expect(page.locator("#download")).to_be_disabled()
+            expect(page.locator("#output")).to_have_attribute("lang", inputs["locale"])
+
+    def test_ai_loading_errors_and_private_key_is_not_persisted(self):
+        page = self.open_studio()
+        self.fill_benchmark(page, FIXTURES["benchmark"])
+        original = page.locator("#output h3").inner_text()
+        page.route("**/api/concepts", lambda route: route.fulfill(status=401, json={"error": "access"}))
+        page.locator("#generate").click()
+        expect(page.locator("#studio-key")).to_be_focused()
+        page.locator("#studio-key").fill("mock-studio-key-do-not-store")
+        page.unroute("**/api/concepts")
+        page.route("**/api/concepts", lambda route: route.fulfill(status=429, json={"error": "quota"}))
+        page.locator("#generate").click()
+        expect(page.locator("#ai-status")).to_contain_text("quota has been reached")
+        page.unroute("**/api/concepts")
+        page.route("**/api/concepts", lambda route: route.fulfill(status=503, json={"error": "unavailable"}))
+        page.locator("#generate").click()
+        expect(page.locator("#ai-status")).to_contain_text("AI generation is unavailable")
+        expect(page.locator("#output h3")).to_have_text(original)
+        self.assertNotIn("mock-studio-key", page.evaluate("JSON.stringify(localStorage)"))
+        page.reload()
+        expect(page.locator("#studio-key")).to_have_value("")
+        expect(page.locator("#motivation")).to_have_value(FIXTURES["benchmark"]["input"]["motivation"])
+
+    def test_editing_during_generation_discards_stale_response(self):
+        page = self.open_studio()
+        fixture = FIXTURES["benchmark"]
+        self.fill_benchmark(page, fixture)
+
+        def respond(route):
+            expect(page.locator("#generate")).to_be_disabled()
+            expect(page.locator("#ai-status")).to_contain_text("Developing the artwork")
+            page.select_option("#g-region", "UA")
+            route.fulfill(json={"locale": "en", "model": "test-fixture", "artwork": fixture["artwork"]})
+
+        page.route("**/api/concepts", respond)
+        page.locator("#generate").click()
+        expect(page.locator("#ai-status")).to_contain_text("Inputs changed during generation")
+        expect(page.locator("#output h3")).not_to_have_text(fixture["artwork"]["title"])
+
+    def test_independent_recombination_and_theory_library(self):
+        page = self.open_studio()
+        choices = page.locator("#tiles select")
+        before = choices.evaluate_all("nodes => nodes.map(node => node.value)")
+        page.locator("#tiles .tile-shuffle").nth(2).click()
+        after = choices.evaluate_all("nodes => nodes.map(node => node.value)")
+        self.assertNotEqual(before[2], after[2])
+        self.assertEqual(before[:2] + before[3:], after[:2] + after[3:])
+        page.locator("#tiles .lock").nth(2).click()
+        expect(page.locator("#tiles .tile-shuffle").nth(2)).to_be_disabled()
+        page.locator(".theory-shelf summary").click()
+        expect(page.locator("#theory-library li")).to_have_count(6)
+        expect(page.locator("#theory-library")).to_contain_text("Ghosts of My Life")
+        page.select_option("#ui-language", "uk")
+        expect(page.locator("#theory-library")).to_contain_text("хонтологія")
 
     def test_direct_file_launch(self):
         try:
@@ -249,7 +348,7 @@ class StudioTests(unittest.TestCase):
         page.select_option("#ui-language", "uk")
         expect(page.locator("html")).to_have_attribute("lang", "uk")
         page.locator("#shuffle").click()
-        page.locator("#generate").click()
+        page.locator("#local-brief").click()
         expect(page.locator("#download")).to_be_enabled()
 
 

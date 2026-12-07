@@ -2,7 +2,7 @@
 
 Art is subjective. The art world isn't.
 
-An independent contemporary art studio for research, concept development and physical production. The foundation release includes an Art Radar demonstration, a six-block Concept Engine and a Dossier with a working brief and draft artist statement.
+An independent contemporary art studio for research, concept development and physical production. The studio includes an Art Radar demonstration, a six-block artistic laboratory and a dossier with local worksheets and an optional private Workers AI proposal workflow.
 
 ## Run / Запуск
 
@@ -18,7 +18,7 @@ Open `http://127.0.0.1:3000/index.html`. Run the command from the repository roo
 
 English and Ukrainian are fully available. Interface language, research region and brief language are independent. The project saves choices, locks and brief settings in local browser storage. Export the current brief as UTF-8 text or use **Print / PDF** and the browser’s PDF destination.
 
-The Art Radar directory is demonstration content. Research dimensions and five future modules describe planned capabilities. The membership comparison displays proposed plans. The current studio runs entirely in the browser. The illustration is a generated installation study.
+The Art Radar directory is demonstration content. Research dimensions and five future modules describe planned capabilities. The membership comparison displays proposed plans. The worksheet runs entirely in the browser. AI proposals require a configured Worker and a studio access key. The homepage illustration is a generated installation study.
 
 ## Tests
 
@@ -26,6 +26,7 @@ Run the browser suite with Python Playwright and Chromium. The suite creates a t
 
 ```sh
 python3 -m unittest discover -s tests -v
+node --test tests/artwork-worker.test.mjs
 ```
 
 For a machine without Playwright or Chromium, install the test-only tools in a virtual environment.
@@ -38,9 +39,11 @@ python -m playwright install chromium
 python -m unittest discover -s tests -v
 ```
 
-## Static hosting on Cloudflare Pages
+## Workers AI and static hosting
 
-For a future deployment, choose a **Pages** project with Git integration and set the following values. Use `main` after merging the foundation pull request.
+To enable generation on an existing Cloudflare Worker, follow the [Workers AI setup](docs/WORKERS_AI.md). The sample Wrangler configuration keeps generation disabled.
+
+The table below records the optional static-only Pages configuration from Task 001. It can serve worksheets and the other local features. Keep the existing Worker as the deployment target for AI.
 
 | Setting | Value |
 | --- | --- |

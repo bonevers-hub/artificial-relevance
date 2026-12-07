@@ -1,0 +1,18 @@
+{
+  "name": "artificial-relevance-task-002-review",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/concepts"]
+  },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "CONCEPT_QUOTA", "class_name": "ConceptQuota" }]
+  },
+  "migrations": [{ "tag": "task002-concept-quota-v1", "new_sqlite_classes": ["ConceptQuota"] }],
+  "vars": { "CONCEPT_AI_FREE_ONLY": "false" }
+}
