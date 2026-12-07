@@ -6,10 +6,14 @@
   <meta name="description" content="An independent contemporary art research and production studio. Develop an artwork concept and export a working project brief.">
   <title>Artificial Relevance — Contemporary Art Studio</title>
   <link rel="stylesheet" href="assets/studio.css">
+  <script defer src="src/studio-data.js"></script>
+  <script defer src="src/artwork-schema.js"></script>
+  <script defer src="src/theory-library.js"></script>
   <script defer src="src/locales.js"></script>
   <script defer src="src/research.js"></script>
   <script defer src="src/plans.js"></script>
   <script defer src="src/concept.js"></script>
+  <script defer src="src/dossier.js"></script>
   <script defer src="src/studio.js"></script>
 </head>
 <body>
@@ -91,21 +95,55 @@
         <div class="section-title"><span class="section-index" aria-hidden="true">02</span><h2 id="engine-title" data-t="engineTitle">Concept Engine</h2></div>
       </header>
       <p class="section-lede" data-t="engineHint"></p>
+      <div class="studio-board">
+        <div class="studio-notes">
+          <h3 data-t="studioNotes"></h3>
+          <div class="field">
+            <label for="motivation" data-t="motivation"></label>
+            <textarea id="motivation" rows="2" aria-describedby="motivation-hint"></textarea>
+            <p class="support" id="motivation-hint" data-t="motivationHint"></p>
+          </div>
+          <div class="field">
+            <label for="practice" data-t="practice"></label>
+            <textarea id="practice" rows="2" aria-describedby="practice-hint"></textarea>
+            <p class="support" id="practice-hint" data-t="practiceHint"></p>
+          </div>
+        </div>
+        <figure class="material-study">
+          <div id="material-swatch" class="material-swatch" aria-hidden="true"></div>
+          <figcaption><span data-t="materialStudy"></span><span id="material-caption"></span></figcaption>
+        </figure>
+      </div>
       <div class="concept-grid" id="tiles"></div>
       <p class="support" id="region-hint" data-t="regionHint"></p>
+      <fieldset class="approach-field">
+        <legend data-t="approach"></legend>
+        <div class="approach-grid" id="approaches"></div>
+      </fieldset>
       <div class="preference-grid">
         <div class="field"><label for="budget" data-t="budget"></label><select id="budget"></select></div>
         <div class="field"><label for="objective" data-t="objective"></label><select id="objective"></select></div>
         <div class="field"><label for="experimentation" data-t="experimentation"></label><select id="experimentation"></select></div>
+        <div class="field"><label for="scale" data-t="scale"></label><select id="scale"></select></div>
         <div class="field"><label for="output-language" data-t="outputLanguage"></label><select id="output-language"></select></div>
       </div>
+      <details class="studio-access" id="studio-access">
+        <summary data-t="accessTitle"></summary>
+        <div class="field">
+          <label for="studio-key" data-t="accessKey"></label>
+          <input id="studio-key" type="password" maxlength="128" autocomplete="off" aria-describedby="access-note">
+          <p class="support" id="access-note" data-t="accessNote"></p>
+        </div>
+      </details>
       <div class="engine-actions">
         <p class="support" data-t="engineNote"></p>
         <div class="button-group">
           <button class="button secondary" id="shuffle" type="button" data-t="recombine"></button>
+          <button class="button secondary" id="local-brief" type="button" data-t="localBrief"></button>
           <button class="button primary" id="generate" type="button" data-arrow="↗"><span data-t="build"></span></button>
         </div>
       </div>
+      <p class="studio-feedback" id="ai-status" role="status"></p>
       <p class="sr-only" id="shuffle-status" role="status"></p>
     </section>
 
@@ -123,6 +161,7 @@
           <div class="button-group">
             <button class="button primary" id="download" type="button" data-t="download"></button>
             <button class="button secondary" id="print" type="button" data-t="print"></button>
+            <button class="button secondary" id="download-prompt" type="button" data-t="promptExport" hidden></button>
           </div>
         </aside>
       </div>
@@ -136,6 +175,10 @@
           <span class="section-index" aria-hidden="true">03</span>
           <h3 id="theory-title" data-t="theoryTitle"></h3>
           <p data-t="theoryIntro"></p>
+          <details class="theory-shelf">
+            <summary data-t="theoryShelf"></summary>
+            <ul id="theory-library"></ul>
+          </details>
         </article>
         <article class="future-module" id="lab" aria-labelledby="lab-title">
           <span class="section-index" aria-hidden="true">04</span>

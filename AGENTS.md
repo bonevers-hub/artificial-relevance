@@ -8,7 +8,7 @@ Build a serious, partially satirical contemporary art intelligence and productio
 - English and Ukrainian have equal active status. The planned locale registry comprises German, French, Italian, Spanish, Japanese, Simplified Chinese, Korean, Polish and Portuguese. Exclude Russian localization. Keep every active language accessible independently of subscription.
 - Store stable domain IDs. Resolve copy through centralized dictionaries. Require complete translation coverage, typography and interaction checks before activating a language. Retain source-language citations and provenance when translating research.
 - Maintain editorial, institutional and commercial evidence as separate observations. Label demonstration data in both active languages. Verify dates, quotations and citations. Respect copyright, source terms and access controls. Gallery recommendations require transparent evidence and must avoid unsupported probabilities or promises of sales.
-- The current brief is composed from local templates. Document the capabilities that actually run. Label planned tools, provisional pricing and speculative limits clearly.
+- Label local worksheets as rule-based. Attribute AI proposals to the configured model and surface unavailable generation explicitly. Keep model interpretation separate from curated bibliography. Label planned tools, provisional pricing and speculative limits clearly.
 
 ## Engineering and cost
 

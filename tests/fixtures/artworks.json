@@ -1,0 +1,105 @@
+{
+  "benchmark": {
+    "input": {
+      "choices": { "theme": "collective-memory", "medium": "painting", "material": "latex", "theory": "fisher", "method": "grotesque", "region": "US" },
+      "budget": "500",
+      "objective": "exhibition",
+      "experimentation": "balanced",
+      "scale": "body",
+      "approach": "institutional",
+      "locale": "en",
+      "motivation": "I inherited a family slide box with labels for picnics that nobody remembers attending.",
+      "practice": "I work with hand-painted transparencies and salvaged wooden frames."
+    },
+    "artwork": {
+      "title": "Reserve Seating",
+      "proposition": "Three painted latex registers keep the seats of a picnic photograph open. A weighted fold drags each empty seat into the place reserved for a body.",
+      "physicalDescription": "Three honey-coloured skins hang in black timber frames. Each is painted with a different half of a picnic table from the artist’s own slide box. The transparent supports reveal loops of slack and the shadow of the empty bench behind them.",
+      "gesture": "Paint the bench across the skins while flat. Pinch each skin around a small removable weight below the unoccupied seat, pulling the painted horizontal into a sagging mouth.",
+      "materialLogic": "Latex carries paint and records a reversible stretch. The drops make the missing bodies look heavier than the benches drawn to hold them.",
+      "dimensions": "Three 55 × 78 cm frames hang in a 2.1 m row with 20 cm gaps. Leave a clear 1.2 m viewing path, with frame centres at 135 cm.",
+      "viewerExperience": "From the entry the three partial benches align. Two steps sideways reveal a narrow split between the skins and their wall shadows, so the remembered table breaks apart.",
+      "statement": "I paint places assigned to bodies that never appear. As the skins pull down, I feel the photograph ask me to remember an afternoon I cannot name.",
+      "theoryApplication": "The continuous bench rehearses a gathering that the separate frames cannot reconstruct. The weighted folds keep that suspended promise visible as an ongoing physical load.",
+      "precedents": [
+        { "query": "Soft painting with distended picture surfaces", "connection": "Compare how a weighted flexible support changes the pressure of a painted image." },
+        { "query": "Empty seating in family slide photographs", "connection": "Look for framing conventions that suggest an expected group beyond the people depicted." }
+      ],
+      "fabrication": [
+        "Draw three fragments from the artist-owned slides on paper at the full frame dimensions.",
+        "Clamp pre-cured latex over rounded timber edges. Test the proposed flexible pigments on an offcut.",
+        "Paint flat, then add one 80 g cloth weight per panel through a stitched sleeve outside the image field.",
+        "Hang a single test panel for seven days and measure sag before mounting the full row."
+      ],
+      "materials": [
+        { "material": "Pre-cured latex sheet", "quantity": "3 offcuts, 70 × 90 cm", "estimateUsd": 138 },
+        { "material": "Timber and frame fittings", "quantity": "3 frames", "estimateUsd": 120 },
+        { "material": "Flexible pigment", "quantity": "1 small set", "estimateUsd": 55 },
+        { "material": "Sleeves, weights and fittings", "quantity": "3 assemblies", "estimateUsd": 37 },
+        { "material": "Contingency", "quantity": "1 allowance", "estimateUsd": 70 }
+      ],
+      "installation": "Use maker-approved exposure guidance, secure wall cleats and a latex notice. Keep the work out of direct sun and prohibit touching; substitute a tested elastomer if the venue requires a latex-free installation.",
+      "editioning": "Retain the tension patterns as unique originals. Offer a separate flat paper study edition so collectors are not buying a promise of stable latex ageing.",
+      "risks": [
+        "Paint may flake at the folds. Reject a pigment mix showing cracks on the held test offcut.",
+        "Private family images can expose people who never agreed to display. Retain the vacant architecture and remove identifying features."
+      ],
+      "imagePrompt": "Eye-level three-quarter view into a compact paper-white gallery. Three narrow black timber frames hold honey translucent latex skins painted with fragments of a picnic bench. A taut point in each lower edge distends the bench into a weighted fold. Low side light and visible shadows establish distance from the wall. Keep a metre of empty floor in the foreground as the scale cue.",
+      "alternatives": [
+        { "title": "Attendance Sheet", "direction": "Stack two flexible paintings in a floor frame so the viewer looks downward through empty cut-out seat silhouettes instead of seeing the material sag." },
+        { "title": "Unsent Layout", "direction": "Place flat skins in a lightbox and move an opaque bench stencil between planes. Its sliding shadow supplies the distortion while the photograph stays still." }
+      ]
+    }
+  },
+  "variant": {
+    "input": {
+      "choices": { "theme": "digital-labour", "medium": "textile", "material": "fabric", "theory": "haraway", "method": "repetition", "region": "UA" },
+      "budget": "100",
+      "objective": "prototype",
+      "experimentation": "radical",
+      "scale": "tabletop",
+      "approach": "radical",
+      "locale": "uk",
+      "motivation": "Хочу показати роботу рук, яку приховують автоматичні повідомлення про виконані замовлення.",
+      "practice": "Зшиваю клапті вручну з того, що залишається після ремонту одягу."
+    },
+    "artwork": {
+      "title": "Черга під швом",
+      "proposition": "Настільний текстильний транспортер зупиняє стрічку на кожному піднятому вузлі. За одним обертом видно, скільки жестів приховує екранне «виконано».",
+      "physicalDescription": "Між двома дерев’яними барабанами натягнута вузька стрічка з клаптів робочого одягу. Її край утворюють червоні вузли, а внизу стрічку підтримує повстяна подушка.",
+      "gesture": "Кожне завершене зшивання прив’язую до краю великим вузлом, який на мить затримується у прорізі повстяного напрямника.",
+      "materialLogic": "Нерівномірна товщина клаптів перетворює повторений шов на механічний опір. Тканина тут вимірює роботу руками.",
+      "dimensions": "Основа 48 × 28 см, висота 16 см. Стрічка завширшки 12 см. Залишити 60 см вільного стола перед руків’ям.",
+      "viewerExperience": "Глядач повільно обертає руків’я і щоразу мусить зменшити тиск, коли вузол входить у проріз. Клапті повертаються до нього у зворотному порядку.",
+      "statement": "Я переношу невидимі паузи в матеріал. Коли стібок застрягає, я бачу, що робота не зникла після натискання кнопки.",
+      "theoryApplication": "Рука, руків’я і нитка утворюють спільний механізм. Видимий збій у напрямнику показує залежність машини від людського жесту.",
+      "precedents": [
+        { "query": "Текстильні твори з ручними барабанами", "connection": "Порівняйте, як обертання відкриває шов із двох боків." },
+        { "query": "Художні партитури повторюваної ручної роботи", "connection": "Дослідіть, де правило повторення залишає простір для зупинки." }
+      ],
+      "fabrication": [
+        "Зішийте шість клаптів зі зсувом швів і замкніть їх у кільце.",
+        "Закріпіть два гладкі барабани в настільній дерев’яній основі. Заокругліть виступи.",
+        "Налаштуйте товщину повсті на обрізках, щоб вузол гальмував стрічку без раптового ривка.",
+        "Пройдіть двадцять обертів і перевірте стабільність затискачів."
+      ],
+      "materials": [
+        { "material": "Клапті й повсть", "quantity": "1 набір", "estimateUsd": 18 },
+        { "material": "Бруски, осі й руків’я", "quantity": "2 барабани", "estimateUsd": 30 },
+        { "material": "Нитки й затискачі", "quantity": "1 набір", "estimateUsd": 16 },
+        { "material": "Резерв", "quantity": "1 сума", "estimateUsd": 15 }
+      ],
+      "installation": "Стіл доступної висоти, основа затиснута двома струбцинами. Закрийте точки затискання пальців, залиште місце для під’їзду і підготуйте демонстрацію без дотику.",
+      "editioning": "Можливий комплект із партитури та замінної стрічки. У кожному екземплярі власний ритм швів, тому нумеруйте партитури окремо від клаптів.",
+      "risks": [
+        "Глядач може різко прокрутити стрічку. Перевірте обмежувальну фрикційну муфту на прототипі.",
+        "Загальний образ ручної праці може приховати власну позицію автора. Показуйте лише матеріали зі своєї практики."
+      ],
+      "imagePrompt": "Крупний план з рівня стола: два гладкі дерев’яні барабани, смуга з клаптів робочого одягу й червоні вузли біля вузької повстяної щілини. Бічне денне світло, спокійний фон, руків’я на передньому плані як орієнтир масштабу.",
+      "alternatives": [
+        { "title": "Режим затримки", "direction": "Закріпіть стрічку вертикально, хай її переміщує власна вага, а глядач вивільняє кожен шов вручну." },
+        { "title": "Тиха черга", "direction": "Замініть барабани на довгу складану смугу. По черзі відкривайте шви у настільній демонстрації, яку задає тактильна партитура." }
+      ]
+    }
+  }
+}

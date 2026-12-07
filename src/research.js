@@ -2,7 +2,7 @@
 
 const Research = (() => {
   // Region codes are independent of interface languages and source language tags.
-  const regions = ['global', 'UA', 'DE', 'GB', 'US', 'PL', 'FR', 'IT', 'ES', 'JP', 'CN', 'KR', 'PT', 'BR', 'CA'];
+  const regions = StudioData.groups.region;
   const dimensions = [
     'critical-attention', 'institutional-momentum', 'market-evidence',
     'saturation', 'geographic-distribution',
